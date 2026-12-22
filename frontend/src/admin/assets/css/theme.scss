@@ -1,0 +1,316 @@
+/**
+ * 管理端统一视觉规范：黑白扁平、直角、细边框、单一强调色
+ * 与用户端 theme.scss 同一套语言，但作用域仅限 admin 入口
+ */
+
+:root {
+  --ad-ink: #0d0d0d;
+  --ad-border: #e5e5e5;
+  --ad-border-strong: #d4d4d4;
+  --ad-text: #1a1a1a;
+  --ad-text-muted: #5d5d5d;
+  --ad-text-subtle: #8c8c8c;
+  --ad-bg: #ffffff;
+  --ad-bg-muted: #f7f7f8;
+  --ad-accent: #10b981;
+  --ad-header-h: 60px;
+  --ad-aside-w: 216px;
+  --ad-aside-w-collapsed: 64px;
+
+  --el-color-primary: #0d0d0d;
+  --el-border-radius-base: 0;
+  --el-border-radius-small: 0;
+  --el-border-color: #e5e5e5;
+  --el-border-color-light: #e5e5e5;
+  --el-border-color-lighter: #ededed;
+  --el-text-color-primary: #1a1a1a;
+  --el-text-color-regular: #5d5d5d;
+  --el-font-size-base: 13px;
+}
+
+body {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  color: var(--ad-text);
+  background: var(--ad-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 通用容器 ---------- */
+.el-card {
+  border: 1px solid var(--ad-border);
+  border-radius: 0;
+  box-shadow: none !important;
+
+  .el-card__header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--ad-border);
+    font-weight: 600;
+    color: var(--ad-ink);
+  }
+}
+
+/* ---------- 按钮 ---------- */
+.el-button {
+  border-radius: 0;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  transition: all 0.18s ease;
+}
+.el-button--primary {
+  --el-button-bg-color: #0d0d0d;
+  --el-button-border-color: #0d0d0d;
+  --el-button-hover-bg-color: #2b2b2b;
+  --el-button-hover-border-color: #2b2b2b;
+  --el-button-active-bg-color: #000;
+  --el-button-active-border-color: #000;
+}
+.el-button--success {
+  --el-button-bg-color: #10b981;
+  --el-button-border-color: #10b981;
+  --el-button-hover-bg-color: #0ea472;
+  --el-button-hover-border-color: #0ea472;
+}
+.el-button--danger {
+  --el-button-bg-color: #b3352f;
+  --el-button-border-color: #b3352f;
+  --el-button-hover-bg-color: #982a25;
+  --el-button-hover-border-color: #982a25;
+  --el-button-disabled-bg-color: #f2e4e3;
+  --el-button-disabled-border-color: #f2e4e3;
+  --el-button-disabled-text-color: #b98d8a;
+}
+.el-button--default {
+  --el-button-hover-text-color: #0d0d0d;
+  --el-button-hover-border-color: #0d0d0d;
+  --el-button-hover-bg-color: #fff;
+}
+.el-button.is-text,
+.el-button.is-link {
+  border-radius: 0;
+  padding: 0 4px;
+}
+
+/* ---------- 表单控件 ---------- */
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px var(--ad-border) inset !important;
+  background: #fff;
+}
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--ad-ink) inset !important;
+}
+.el-input__inner {
+  font-size: 13px;
+}
+.el-form-item__label {
+  color: var(--ad-text-muted);
+  font-weight: 500;
+}
+
+/* ---------- 表格 ---------- */
+.el-table {
+  --el-table-border-color: #e5e5e5;
+  --el-table-header-bg-color: #fafafa;
+  --el-table-row-hover-bg-color: #fafafa;
+  font-size: 13px;
+  border-radius: 0;
+
+  th.el-table__cell {
+    background: #fafafa;
+    color: var(--ad-ink);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  td.el-table__cell,
+  th.el-table__cell {
+    padding: 12px 0;
+  }
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+.el-table--border {
+  border: 1px solid var(--ad-border);
+}
+
+/* 列表内缩略图统一收敛尺寸，避免行高被原图撑开（16:9 封面约 108×61） */
+.el-table .cell img {
+  max-width: 108px;
+  max-height: 72px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 分页 ---------- */
+.el-pagination {
+  --el-pagination-button-bg-color: #fff;
+  --el-pagination-hover-color: #0d0d0d;
+  font-weight: 500;
+
+  .el-pager li {
+    border-radius: 0;
+    border: 1px solid transparent;
+
+    &.is-active {
+      color: #fff;
+      background: #0d0d0d;
+    }
+    &:hover:not(.is-active) {
+      border-color: var(--ad-border);
+    }
+  }
+  .btn-prev,
+  .btn-next {
+    border-radius: 0;
+    &:hover:not(:disabled) {
+      color: var(--ad-ink);
+    }
+  }
+}
+
+/* ---------- 标签页 / 弹窗 ---------- */
+.el-tabs__item {
+  color: var(--ad-text-muted);
+  font-weight: 500;
+  &.is-active {
+    color: var(--ad-ink);
+  }
+}
+.el-tabs__active-bar {
+  background: var(--ad-ink);
+}
+.el-tabs__nav-wrap::after {
+  height: 1px;
+  background: var(--ad-border);
+}
+
+.el-dialog {
+  border-radius: 0;
+  border: 1px solid var(--ad-border);
+
+  .el-dialog__header {
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--ad-border);
+    margin-right: 0;
+  }
+  .el-dialog__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ad-ink);
+  }
+  .el-dialog__body {
+    padding: 20px 22px;
+  }
+  .el-dialog__footer {
+    padding: 14px 22px 18px;
+    border-top: 1px solid var(--ad-border);
+  }
+}
+
+.el-message-box {
+  border-radius: 0;
+  border: 1px solid var(--ad-border);
+}
+
+.el-dropdown-menu {
+  border-radius: 0;
+  border: 1px solid var(--ad-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 4px 0;
+
+  .el-dropdown-menu__item {
+    font-size: 13px;
+    padding: 8px 16px;
+    &:hover {
+      background: var(--ad-bg-muted);
+      color: var(--ad-ink);
+    }
+  }
+}
+
+.el-tag {
+  border-radius: 0;
+}
+
+.el-switch.is-checked .el-switch__core,
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: #0d0d0d;
+  border-color: #0d0d0d;
+}
+.el-checkbox__inner,
+.el-radio__inner {
+  border-radius: 0;
+}
+
+/* ---------- 搜索区 / 工具栏排版（generator 遗留内联样式收敛） ---------- */
+.el-form--inline {
+  .el-form-item {
+    margin-right: 12px;
+    margin-bottom: 10px;
+  }
+}
+
+/* 竖排表单避免输入框被拉满整页 */
+.el-form:not(.el-form--inline) .el-form-item {
+  max-width: 760px;
+}
+
+/* 个人信息 / 修改密码页的提交按钮统一为主色实心 */
+.el-form .el-form-item .btn3 {
+  color: #fff;
+  background: #0d0d0d;
+  border-color: #0d0d0d;
+  font-size: 14px;
+
+  &:hover {
+    background: #2b2b2b;
+    border-color: #2b2b2b;
+    color: #fff;
+  }
+}
+
+/* ---------- 搜索区（generator 结构统一收敛） ---------- */
+.main-content .search-row .search-field .item-label {
+  flex: none;
+  white-space: nowrap;
+}
+.main-content .search-row .search-field .el-input,
+.main-content .search-row .search-field .el-date-editor,
+.main-content .search-row .search-field .el-select {
+  width: 180px;
+}
+.main-content .search-row .search-field .el-date-editor.el-date-editor--daterange,
+.main-content .search-row .search-field .el-date-editor.el-date-editor--datetimerange {
+  width: 340px;
+}
+
+/* ---------- 表格内操作按钮紧凑化，避免列宽溢出 ---------- */
+.el-table .cell .el-button {
+  height: 28px;
+  padding: 0 9px;
+  margin: 3px 0;
+  font-size: 12px;
+}
+.el-table .cell .el-button + .el-button {
+  margin-left: 6px;
+}
+
+/* 末列（操作列）允许换行，列宽不足时按钮自动折行而不是溢出 */
+.el-table td:last-child .cell,
+.el-table th:last-child .cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.el-table td:last-child .cell .el-button {
+  margin: 0;
+}

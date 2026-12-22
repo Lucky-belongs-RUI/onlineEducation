@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.KechengwenjianDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.KechengwenjianEntity" id="kechengwenjianMap">
+        <result property="kechengmingcheng" column="kechengmingcheng"/>
+        <result property="kechengfenlei" column="kechengfenlei"/>
+        <result property="kechengtupian" column="kechengtupian"/>
+        <result property="wenjianxinxi" column="wenjianxinxi"/>
+        <result property="zhanghao" column="zhanghao"/>
+        <result property="shouji" column="shouji"/>
+        <result property="xinxibeizhu" column="xinxibeizhu"/>
+        <result property="fasongshijian" column="fasongshijian"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.KechengwenjianVO" >
+		SELECT * FROM kechengwenjian  kechengwenjian ${ew.customSqlSegment}
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.KechengwenjianVO" >
+		SELECT  kechengwenjian.* FROM kechengwenjian  kechengwenjian ${ew.customSqlSegment}
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.KechengwenjianView" >
+
+		SELECT  kechengwenjian.* FROM kechengwenjian  kechengwenjian ${ew.customSqlSegment}
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.KechengwenjianView" >
+		SELECT * FROM kechengwenjian  kechengwenjian ${ew.customSqlSegment}
+	</select>
+	
+
+
+</mapper>

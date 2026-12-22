@@ -1,0 +1,29 @@
+@'
+# 依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+backend/target/
+agent-service/.venv/
+agent-service/__pycache__/
+**/__pycache__/
+*.pyc
+
+# IDE
+.idea/
+agent-service/.idea/
+*.iml
+.vscode/
+
+# 密钥与环境变量（绝对不能提交）
+agent-service/.env
+*.env.local
+
+# 运行期临时目录与数据备份
+.workbuddy/
+db/backup/
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Path .gitignore -Encoding utf8
